@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты</title>
+    <link rel="stylesheet" href="/style/test_page.css">
+</head>
+<body>
+    <!-- Боковое меню -->
+    <div class="sidebar">
+        <div class="logo">
+            <h1>Образовательная система</h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>🏠</i>
+                    <span>Главное меню</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>👤</i>
+                    <span>Профиль</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>📊</i>
+                    <span>История</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>⭐</i>
+                    <span>Избранное</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i>📝</i>
+                    <span>Тесты</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Основное содержимое -->
+    <div class="main-content">
+        <div class="tests-container">
+            <div class="page-header">
+                <h1>Тесты и проверка знаний</h1>
+                <p>Вы попали на страницу тестов, где вы сможете проверить свой уровень и повысить свои навыки</p>
+            </div>
+
+            <div class="intro-section">
+                <h2>Проверьте свои знания</h2>
+                <p>Наша платформа предлагает широкий выбор тестов по различным предметам и темам. Регулярное прохождение тестов поможет вам:</p>
+                <p>• Определить сильные и слабые стороны</p>
+                <p>• Закрепить пройденный материал</p>
+                <p>• Подготовиться к экзаменам и контрольным работам</p>
+                <p>• Отслеживать свой прогресс в обучении</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active">Все тесты</button>
+                <button class="filter-btn">Математика</button>
+                <button class="filter-btn">Программирование</button>
+                <button class="filter-btn">Языки</button>
+                <button class="filter-btn">Наука</button>
+                <button class="filter-btn">Пройденные</button>
+                <button class="filter-btn">В избранном</button>
+            </div>
+            <!-- Тесты снизу это как пример того, как будет выглядить всё -->
+            <div class="tests-grid">
+                <!-- Тест 1 -->
+                <div class="test-card">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Основы алгебры</h3>
+                            <span class="test-difficulty difficulty-easy">Лёгкий</span>
+                        </div>
+                        <button class="favorite-btn">☆</button>
+                    </div>
+                    <p class="test-description">Проверьте свои знания по основам алгебры: уравнения, неравенства, функции.</p>
+                    <div class="test-meta">
+                        <span>15 вопросов</span>
+                        <span>20 минут</span>
+                    </div>
+                    <div class="test-progress">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="test-footer">
+                        <span class="progress-text">Не начат</span>
+                        <button class="btn-start" onclick="startTest(1)">Начать тест</button>
+                    </div>
+                </div>
+
+                <!-- Тест 2 -->
+                <div class="test-card">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Введение в Python</h3>
+                            <span class="test-difficulty difficulty-medium">Средний</span>
+                        </div>
+                        <button class="favorite-btn">☆</button>
+                    </div>
+                    <p class="test-description">Основы программирования на Python: синтаксис, переменные, функции.</p>
+                    <div class="test-meta">
+                        <span>20 вопросов</span>
+                        <span>30 минут</span>
+                    </div>
+                    <div class="test-progress">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                    <div class="test-footer">
+                        <span class="progress-text">45% завершено</span>
+                        <button class="btn-start" onclick="startTest(2)">Продолжить</button>
+                    </div>
+                </div>
+
+                <!-- Тест 3 -->
+                <div class="test-card">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Английский для IT-специалистов</h3>
+                            <span class="test-difficulty difficulty-hard">Сложный</span>
+                        </div>
+                        <button class="favorite-btn active">★</button>
+                    </div>
+                    <p class="test-description">Специализированная лексика для IT-сферы: термины, документация, общение.</p>
+                    <div class="test-meta">
+                        <span>25 вопросов</span>
+                        <span>40 минут</span>
+                    </div>
+                    <div class="test-progress">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <div class="test-footer">
+                        <span class="progress-text">Завершено (85%)</span>
+                        <button class="btn-start" onclick="startTest(3)">Повторить</button>
+                    </div>
+                </div>
+
+                <!-- Тест 4 -->
+                <div class="test-card">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Основы веб-разработки</h3>
+                            <span class="test-difficulty difficulty-medium">Средний</span>
+                        </div>
+                        <button class="favorite-btn">☆</button>
+                    </div>
+                    <p class="test-description">HTML, CSS, JavaScript - основы создания современных веб-сайтов.</p>
+                    <div class="test-meta">
+                        <span>18 вопросов</span>
+                        <span>25 минут</span>
+                    </div>
+                    <div class="test-progress">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="test-footer">
+                        <span class="progress-text">Не начат</span>
+                        <button class="btn-start" onclick="startTest(4)">Начать тест</button>
+                    </div>
+                </div>
+
+                <!-- Тест 5 -->
+                <div class="test-card">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Основы базы данных</h3>
+                            <span class="test-difficulty difficulty-hard">Сложный</span>
+                        </div>
+                        <button class="favorite-btn">☆</button>
+                    </div>
+                    <p class="test-description">SQL, проектирование БД, нормализация, оптимизация запросов.</p>
+                    <div class="test-meta">
+                        <span>22 вопроса</span>
+                        <span>35 минут</span>
+                    </div>
+                    <div class="test-progress">
+                        <div class="progress-fill" style="width: 70%"></div>
+                    </div>
+                    <div class="test-footer">
+                        <span class="progress-text">70% завершено</span>
+                        <button class="btn-start" onclick="startTest(5)">Продолжить</button>
+                    </div>
+                </div>
+
+                <!-- Тест 6 -->
+                <div class="test-card">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Основы алгоритмов</h3>
+                            <span class="test-difficulty difficulty-medium">Средний</span>
+                        </div>
+                        <button class="favorite-btn active">★</button>
+                    </div>
+                    <p class="test-description">Сортировка, поиск, структуры данных и основы анализа алгоритмов.</p>
+                    <div class="test-meta">
+                        <span>16 вопросов</span>
+                        <span>30 минут</span>
+                    </div>
+                    <div class="test-progress">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <div class="test-footer">
+                        <span class="progress-text">Завершено (92%)</span>
+                        <button class="btn-start" onclick="startTest(6)">Повторить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Логика для навигации
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                this.classList.add('active');
+                
+                const pageName = this.querySelector('span').textContent;
+                console.log(`Переход на страницу: ${pageName}`);
+            });
+        });
+
+        // Логика для кнопок избранного
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                this.textContent = this.classList.contains('active') ? '★' : '☆';
+                
+                const testTitle = this.closest('.test-card').querySelector('.test-title').textContent;
+                const action = this.classList.contains('active') ? 'добавлен' : 'удален';
+                console.log(`Тест "${testTitle}" ${action} в избранное`);
+            });
+        });
+
+        // Логика для фильтров
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Функция начала теста
+        function startTest(testId) {
+            console.log(`Начало теста с ID: ${testId}`);
+            // Здесь будет переход на страницу теста
+            // В реальном приложении это будет отдельная страница или модальное окно так же через vue
+            alert(`Начало теста с ID: ${testId}\n\nВ реальном приложении здесь будет открываться страница теста.`);
+            
+            // Пример кода для перехода на страницу теста
+            // window.location.href = `test.html?id=${testId}`;
+        }
+
+        // Анимация появления элементов при загрузке
+        window.addEventListener('load', function() {
+            const elements = document.querySelectorAll('.test-card');
+            elements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Устанавливаем начальные стили для анимации
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.test-card');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+        });
+    </script>
+</body>
+</html>

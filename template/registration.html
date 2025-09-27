@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="/style/registration.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <h1>Образовательная система</h1>
+            <p>Создайте новый аккаунт</p>
+        </div>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="firstName">Имя</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Введите ваше имя" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="lastName">Фамилия</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Введите вашу фамилию" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="middleName">Отчество</label>
+                <input type="text" id="middleName" name="middleName" placeholder="Введите ваше отчество">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="noMiddleName">
+                    <label for="noMiddleName">У меня нет отчества</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Электронная почта</label>
+                <input type="email" id="email" name="email" placeholder="ваш@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <div class="input-with-icon">
+                    <input type="password" id="password" name="password" placeholder="Придумайте пароль" required>
+                    <button type="button" class="password-toggle" id="togglePassword">👁️</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Подтверждение пароля</label>
+                <div class="input-with-icon">
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Повторите пароль" required>
+                    <button type="button" class="password-toggle" id="toggleConfirmPassword">👁️</button>
+                </div>
+                <div class="error-message" id="passwordError">Пароли не совпадают</div>
+                <div class="success-message" id="passwordSuccess">Пароли совпадают</div>
+            </div>
+            
+            <button type="submit" class="btn-register">Зарегистрироваться</button>
+        </form>
+        
+        <div class="divider">
+            <span>или</span>
+        </div>
+        
+        <button class="btn-login" onclick="window.location.href='login.html'">У меня уже есть аккаунт</button>
+    </div>
+
+    <script>
+        // Переключение видимости пароля - Что бы пользователь такнул и увидел пароль - Тоже как вариант через vue
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? '👁️' : '🔒';
+        });
+
+        document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? '👁️' : '🔒';
+        });
+
+        // Проверка совпадения паролей
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const errorMessage = document.getElementById('passwordError');
+            const successMessage = document.getElementById('passwordSuccess');
+            
+            if (confirmPassword === '') {
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'none';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+            } else {
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'block';
+            }
+        });
+
+        // Чекбокс "Нет отчества" Или как вариант скрывать поле для ввода отчества, если прожат чек бокс = True
+        document.getElementById('noMiddleName').addEventListener('change', function() {
+            const middleNameInput = document.getElementById('middleName');
+            if (this.checked) {
+                middleNameInput.disabled = true;
+                middleNameInput.value = '';
+                middleNameInput.placeholder = 'Не указано';
+            } else {
+                middleNameInput.disabled = false;
+                middleNameInput.placeholder = 'Введите ваше отчество';
+            }
+        });
+
+        // Обработка формы регистрации
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Получение данных формы
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const middleName = document.getElementById('middleName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Проверка совпадения паролей
+            if (password !== confirmPassword) {
+                alert('Пароли не совпадают!');
+                return;
+            }
+            
+            // Здесь будет логика регистрации - тоже в принципе можно через vue
+            console.log('Регистрационные данные:');
+            console.log('Имя:', firstName);
+            console.log('Фамилия:', lastName);
+            console.log('Отчество:', middleName);
+            console.log('Email:', email);
+            console.log('Пароль:', password);
+            
+            // Пример успешной регистрации
+            alert('Регистрация прошла успешно! Добро пожаловать в систему!');
+        });
+    </script>
+</body>
+</html>

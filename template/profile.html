@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль</title>
+    <link rel="stylesheet" href="/style/profile.css">
+</head>
+<body>
+    <!-- Боковое меню -->
+    <div class="sidebar">
+        <div class="logo">
+            <h1>Образовательная система</h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>🏠</i>
+                    <span>Главное меню</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i>👤</i>
+                    <span>Профиль</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>📊</i>
+                    <span>История</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>⭐</i>
+                    <span>Избранное</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>📝</i>
+                    <span>Тесты</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Основное содержимое -->
+    <div class="main-content">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="avatar">ИИ</div>
+                <div class="user-info">
+                    <h2>Иванов Иван Иванович</h2>
+                    <p>Студент | Группа: ИВТ-202</p>
+                    <div class="user-id">ID: #STU-75842</div>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value">142</div>
+                    <div class="stat-label">Решенных задач</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">87%</div>
+                    <div class="stat-label">Успеваемость</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Пройденных тестов</div>
+                </div>
+               
+            </div>
+
+            <div class="progress-section">
+                <h3>Прогресс обучения</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                
+                <h3>Достижения</h3>
+                <div class="achievements">
+                    <div class="achievement">🥇</div>
+                    <div class="achievement">📚</div>
+                    <div class="achievement">⚡</div>
+                    <div class="achievement">🏆</div>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <h3>Контактная информация</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Телефон для связи</div>
+                        <div class="contact-value">8-000-000-00-00</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Электронная почта</div>
+                        <div class="contact-value">Help@mail.ru</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Местоположение</div>
+                        <div class="contact-value">г. Москва, ул. Образовательная, 15</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Простая логика для навигации
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Убираем активный класс у всех ссылок
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Добавляем активный класс к текущей ссылке
+                this.classList.add('active');
+                
+                // Здесь можно добавить логику загрузки контента для каждой страницы
+                const pageName = this.querySelector('span').textContent;
+                console.log(`Переход на страницу: ${pageName}`);
+            });
+        });
+
+        // Анимация появления элементов при загрузке
+        window.addEventListener('load', function() {
+            const elements = document.querySelectorAll('.profile-container, .stat-card, .contact-info');
+            elements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Устанавливаем начальные стили для анимации
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.profile-container, .stat-card, .contact-info');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+        });
+    </script>
+</body>
+</html>

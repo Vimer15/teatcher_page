@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главное меню</title>
+    <link rel="stylesheet" href="/style/Main_mune.css">
+</head>
+<body>
+     <!-- Боковое меню -->
+    <div class="sidebar">
+        <div class="logo">
+            <h1>Образовательная система</h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i>🏠</i>
+                    <span>Главное меню</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>👤</i>
+                    <span>Профиль</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>📊</i>
+                    <span>История</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>⭐</i>
+                    <span>Избранное</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>📝</i>
+                    <span>Тесты</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Основное содержимое -->
+    <div class="main-content">
+        <div class="welcome-container">
+            <div class="hero-section">
+                <h1>Добро пожаловать в образовательную систему!</h1>
+                <p>Инновационная платформа, созданная студентами для студентов, чтобы сделать обучение эффективным, доступным и увлекательным.</p>
+            </div>
+
+            <div class="mission-section">
+                <h2>Наша миссия</h2>
+                <p>Сайт создан при совместной работе студентов, которые стремятся повысить уровень знаний студентов. Мы верим, что современное образование должно быть интерактивным, персонализированным и доступным для каждого.</p>
+                <p>Наша цель - создать сообщество, где студенты могут не только получать знания, но и делиться ими, помогая друг другу достигать академических успехов.</p>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat">
+                    <div class="stat-value">5000+</div>
+                    <div class="stat-label">Активных студентов</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">150+</div>
+                    <div class="stat-label">Учебных материалов</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">98%</div>
+                    <div class="stat-label">Довольных пользователей</div>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; color: #2e8b57; margin: 30px 0;">Наши преимущества</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Персонализированное обучение</h3>
+                    <p>Адаптивная система, которая подстраивается под ваш уровень знаний и темп обучения</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Обширная библиотека</h3>
+                    <p>Доступ к тысячам учебных материалов, тестов и практических заданий</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Совместная работа</h3>
+                    <p>Возможность учиться вместе с однокурсниками и обмениваться знаниями</p>
+                </div>
+            </div>
+
+            <div class="team-section">
+                <h2>Команда разработчиков</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">КР</div>
+                        <div class="member-name">Руслан К.А</div>
+                        <div class="member-role">Главный разработчик</div>
+                        <p>Студент 4 курса Колледжа УКСИВТ</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">Р</div>
+                        <div class="member-name">Роберт</div>
+                        <div class="member-role">Главный разработчик</div>
+                        <p>Студент 4 курса Колледжа УКСИВТ</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">Л</div>
+                        <div class="member-name">Лина</div>
+                        <div class="member-role">Дизайнер интерфейса</div>
+                        <p>Студентка 4 курса Колледжа УКСИВТ</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">Р</div>
+                        <div class="member-name">Роберт</div>
+                        <div class="member-role">Контент-менеджер</div>
+                        <p>Студент 4 курса Колледжа УКСИВТ</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h2>Присоединяйтесь к нашему сообществу!</h2>
+                <p>Начните свой путь к знаниям вместе с тысячами студентов по всей стране</p>
+                <a href="#" class="cta-button">Начать обучение</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Простая логика для навигации
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Убираем активный класс у всех ссылок
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Добавляем активный класс к текущей ссылке
+                this.classList.add('active');
+                
+                // Здесь можно добавить логику загрузки контента для каждой страницы
+                const pageName = this.querySelector('span').textContent;
+                console.log(`Переход на страницу: ${pageName}`);
+            });
+        });
+
+        // Анимация появления элементов при загрузке
+        window.addEventListener('load', function() {
+            const elements = document.querySelectorAll('.feature-card, .team-member, .mission-section');
+            elements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Устанавливаем начальные стили для анимации
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.feature-card, .team-member, .mission-section');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+        });
+    </script>
+</body>
+</html>

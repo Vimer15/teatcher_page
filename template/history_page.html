@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=э, initial-scale=1.0">
+    <title>Ваша история</title>
+    <link rel="stylesheet" href="/style/history_page.css">
+</head>
+<body>
+     <!-- Боковое меню -->
+    <div class="sidebar">
+        <div class="logo">
+            <h1>Образовательная система</h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>🏠</i>
+                    <span>Главное меню</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>👤</i>
+                    <span>Профиль</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i>📊</i>
+                    <span>История</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>⭐</i>
+                    <span>Избранное</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>📝</i>
+                    <span>Тесты</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Основное содержимое -->
+    <div class="main-content">
+        <div class="history-container">
+            <div class="page-header">
+                <h1>История прохождения тестов</h1>
+                <p>Здесь вы можете просмотреть все пройденные тесты, отслеживать свой прогресс и анализировать результаты</p>
+            </div>
+
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Пройденных теста</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">87%</div>
+                    <div class="stat-label">Средний результат</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15ч 42м</div>
+                    <div class="stat-label">Общее время тестов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">342</div>
+                    <div class="stat-label">Правильных ответов</div>
+                </div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active">Все тесты</button>
+                <button class="filter-btn">За последнюю неделю</button>
+                <button class="filter-btn">За последний месяц</button>
+                <button class="filter-btn">Высокий результат</button>
+                <button class="filter-btn">Нужно повторить</button>
+            </div>
+
+            <div class="history-list">
+                <!-- Тест 1 -->
+                <div class="history-item">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Английский для IT-специалистов</h3>
+                            <span class="test-date">Завершен: 15.12.2023 в 14:30</span>
+                        </div>
+                        <span class="test-score score-excellent">92%</span>
+                    </div>
+                    
+                    <div class="test-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Время прохождения</span>
+                            <span class="detail-value">28:15</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Правильные ответы</span>
+                            <span class="detail-value">23/25</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Сложность</span>
+                            <span class="detail-value">Сложный</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Попытка</span>
+                            <span class="detail-value">#1</span>
+                        </div>
+                    </div>
+                    
+                    <div class="test-actions">
+                        <button class="action-btn btn-review" onclick="reviewTest(1)">Просмотреть ответы</button>
+                        <button class="action-btn btn-retry" onclick="retryTest(1)">Повторить тест</button>
+                    </div>
+                </div>
+
+                <!-- Тест 2 -->
+                <div class="history-item">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Основы алгоритмов</h3>
+                            <span class="test-date">Завершен: 12.12.2023 в 10:15</span>
+                        </div>
+                        <span class="test-score score-excellent">96%</span>
+                    </div>
+                    
+                    <div class="test-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Время прохождения</span>
+                            <span class="detail-value">24:42</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Правильные ответы</span>
+                            <span class="detail-value">15/16</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Сложность</span>
+                            <span class="detail-value">Средний</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Попытка</span>
+                            <span class="detail-value">#2</span>
+                        </div>
+                    </div>
+                    
+                    <div class="test-actions">
+                        <button class="action-btn btn-review" onclick="reviewTest(2)">Просмотреть ответы</button>
+                        <button class="action-btn btn-retry" onclick="retryTest(2)">Повторить тест</button>
+                    </div>
+                </div>
+
+                <!-- Тест 3 -->
+                <div class="history-item">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Введение в Python</h3>
+                            <span class="test-date">Завершен: 08.12.2023 в 16:20</span>
+                        </div>
+                        <span class="test-score score-good">78%</span>
+                    </div>
+                    
+                    <div class="test-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Время прохождения</span>
+                            <span class="detail-value">35:18</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Правильные ответы</span>
+                            <span class="detail-value">14/18</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Сложность</span>
+                            <span class="detail-value">Средний</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Попытка</span>
+                            <span class="detail-value">#1</span>
+                        </div>
+                    </div>
+                    
+                    <div class="test-actions">
+                        <button class="action-btn btn-review" onclick="reviewTest(3)">Просмотреть ответы</button>
+                        <button class="action-btn btn-retry" onclick="retryTest(3)">Повторить тест</button>
+                    </div>
+                </div>
+
+                <!-- Тест 4 -->
+                <div class="history-item">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Основы базы данных</h3>
+                            <span class="test-date">Завершен: 05.12.2023 в 11:45</span>
+                        </div>
+                        <span class="test-score score-average">65%</span>
+                    </div>
+                    
+                    <div class="test-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Время прохождения</span>
+                            <span class="detail-value">42:05</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Правильные ответы</span>
+                            <span class="detail-value">13/20</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Сложность</span>
+                            <span class="detail-value">Сложный</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Попытка</span>
+                            <span class="detail-value">#1</span>
+                        </div>
+                    </div>
+                    
+                    <div class="test-actions">
+                        <button class="action-btn btn-review" onclick="reviewTest(4)">Просмотреть ответы</button>
+                        <button class="action-btn btn-retry" onclick="retryTest(4)">Повторить тест</button>
+                    </div>
+                </div>
+
+                <!-- Тест 5 -->
+                <div class="history-item">
+                    <div class="test-header">
+                        <div>
+                            <h3 class="test-title">Основы веб-разработки</h3>
+                            <span class="test-date">Завершен: 01.12.2023 в 09:30</span>
+                        </div>
+                        <span class="test-score score-excellent">88%</span>
+                    </div>
+                    
+                    <div class="test-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Время прохождения</span>
+                            <span class="detail-value">22:50</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Правильные ответы</span>
+                            <span class="detail-value">16/18</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Сложность</span>
+                            <span class="detail-value">Средний</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Попытка</span>
+                            <span class="detail-value">#1</span>
+                        </div>
+                    </div>
+                    
+                    <div class="test-actions">
+                        <button class="action-btn btn-review" onclick="reviewTest(5)">Просмотреть ответы</button>
+                        <button class="action-btn btn-retry" onclick="retryTest(5)">Повторить тест</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Логика для навигации
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                this.classList.add('active');
+                
+                const pageName = this.querySelector('span').textContent;
+                console.log(`Переход на страницу: ${pageName}`);
+            });
+        });
+
+        // Логика для фильтров
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Здесь будет логика фильтрации тестов
+                const filter = this.textContent;
+                console.log(`Применен фильтр: ${filter}`);
+            });
+        });
+
+        // Функции для кнопок действий
+        function reviewTest(testId) {
+            console.log(`Просмотр результатов теста с ID: ${testId}`);
+            // Здесь будет переход на страницу просмотра результатов
+            alert(`Просмотр результатов теста с ID: ${testId}\n\nВ реальном приложении здесь будет открываться страница с детальными результатами.`);
+        }
+
+        function retryTest(testId) {
+            console.log(`Повторное прохождение теста с ID: ${testId}`);
+            // Здесь будет переход на страницу теста
+            alert(`Начало повторного прохождения теста с ID: ${testId}`);
+            
+            // Пример кода для перехода на страницу теста
+            // window.location.href = `test.html?id=${testId}&retry=true`;
+        }
+
+        // Анимация появления элементов при загрузке
+        window.addEventListener('load', function() {
+            const elements = document.querySelectorAll('.history-item');
+            elements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Устанавливаем начальные стили для анимации
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.history-item');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+        });
+
+        // Пример функции для пустого состояния
+        function showEmptyState() {
+            const historyList = document.querySelector('.history-list');
+            historyList.innerHTML = `
+                <div class="empty-state">
+                    <i>📊</i>
+                    <h3>История тестов пуста</h3>
+                    <p>Вы еще не прошли ни одного теста. Начните свой путь к знаниям прямо сейчас!</p>
+                    <a href="#" class="btn">Перейти к тестам</a>
+                </div>
+            `;
+        }
+
+        // Раскомментируйте строку ниже, и увидета 2 состояние, одно из них можем использовать
+        // showEmptyState();
+    </script>
+</body>
+</html>

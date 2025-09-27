@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Избранное</title>
+    <link rel="stylesheet" href="/style/favorite_page.css">
+</head>
+<body>
+    <!-- Боковое меню -->
+    <div class="sidebar">
+        <div class="logo">
+            <h1>Образовательная система</h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>🏠</i>
+                    <span>Главное меню</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>👤</i>
+                    <span>Профиль</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>📊</i>
+                    <span>История</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i>⭐</i>
+                    <span>Избранное</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i>📝</i>
+                    <span>Тесты</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Основной контент -->
+    <main>
+        <h1 class="page-title">
+            <i>★</i> Избранные задания
+        </h1>
+        
+        <!-- Сетка заданий -->
+        <div class="assignments-grid">
+
+            <div class="assignment-card">
+                <div class="card-header">
+                    <span class="subject">Физика</span>
+                    <button class="favorite-btn">★</button>
+                </div>
+                <div class="card-body">
+                    <h3 class="assignment-title">Законы Ньютона</h3>
+                    <p class="assignment-description">Проанализируйте движение тела под действием нескольких сил. Постройте диаграмму сил и рассчитайте ускорение.</p>
+                    <div class="assignment-meta">
+                        <span>Срок: 20.12.2023</span>
+                        <span>Сложность: Высокая</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary">Перейти к заданию</button>
+                    <button class="btn btn-outline">Удалить из избранного</button>
+                </div>
+            </div>
+        
+            <div class="assignment-card">
+                <div class="card-header">
+                    <span class="subject">История</span>
+                    <button class="favorite-btn">★</button>
+                </div>
+                <div class="card-body">
+                    <h3 class="assignment-title">Великая Отечественная война</h3>
+                    <p class="assignment-description">Подготовьте презентацию о ключевых сражениях Великой Отечественной войны и их значении для общего хода войны.</p>
+                    <div class="assignment-meta">
+                        <span>Срок: 10.12.2023</span>
+                        <span>Сложность: Средняя</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary">Перейти к заданию</button>
+                    <button class="btn btn-outline">Удалить из избранного</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Сообщение, если избранных заданий нет (скрыто по умолчанию) -->
+        <div class="empty-state">
+            <i>★</i>
+            <h3>В избранном пока нет заданий</h3>
+            <p>Добавляйте сюда важные задания, чтобы не потерять их</p>
+        </div>
+    </main>
+    
+    <script>
+        // Простой скрипт для удаления заданий из избранного
+        document.querySelectorAll('.btn-outline').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.assignment-card');
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    card.style.display = 'none';
+                    
+                    // Проверяем, остались ли еще задания
+                    const visibleCards = document.querySelectorAll('.assignment-card[style*="display: none"]');
+                    if (visibleCards.length === document.querySelectorAll('.assignment-card').length) {
+                        document.querySelector('.assignments-grid').style.display = 'none';
+                        document.querySelector('.empty-state').style.display = 'block';
+                    }
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
